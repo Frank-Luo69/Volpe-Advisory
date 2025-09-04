@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-navy: #0a1b2a;
+  --color-graphite: #2f3a45;
+  --color-offwhite: #f5f4f1;
+  --color-copper: #b46e45;
+  --color-teal: #0e7c7b;
+
+  --radius-card: 16px;
+  --shadow-subtle: 0 4px 16px rgba(10, 27, 42, 0.08);
+}
+
+html, body {
+  @apply bg-offwhite text-graphite text-body;
+}
+
+/* Typography utilities */
+.va-h1 { @apply text-h1 text-navy; }
+.va-h2 { @apply text-h2 text-navy; }
+.va-h3 { @apply text-h3 text-navy; }
+
+/* Nav styles: transparent initially, dark when scrolled */
+.va-nav {
+  @apply sticky top-0 z-50 transition-colors duration-300;
+  background-color: transparent;
+}
+
+body[data-nav="dark"] .va-nav {
+  background-color: rgba(10, 27, 42, 0.96);
+  backdrop-filter: saturate(120%) blur(6px);
+}
+
+body[data-nav="dark"] .va-nav a {
+  color: var(--color-offwhite);
+}
+
+/* Buttons */
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-md px-5 py-3 font-medium bg-teal text-offwhite hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal shadow-subtle;
+}
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-md px-5 py-3 font-medium border border-graphite/30 text-navy bg-offwhite hover:bg-offwhite/80;
+}
+
+/* Card */
+.va-card {
+  @apply rounded-card bg-offwhite shadow-subtle border border-graphite/10;
+}
+
+/* Section spacing */
+.va-section { @apply py-24; } /* 96px */
